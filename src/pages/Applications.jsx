@@ -1,8 +1,9 @@
 import { useContext, useState } from "react";
 import { JobsContext } from "../context/JobsContext";
+import { supabase } from "../services/supabaseClient";
 
 function Applications() {
-  const { applications, setApplications } = useContext(JobsContext);
+  const { applications, fetchApplications } = useContext(JobsContext);
 
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
@@ -30,28 +31,43 @@ function Applications() {
     setEditingId(null);
   };
 
-  const saveApplication = () => {
+  const saveApplication = async () => {
     if (!company || !role) return;
 
     if (editingId) {
-      setApplications(
-        applications.map((job) =>
-          job.id === editingId ? { ...job, company, role, status } : job
-        )
-      );
+      const { error } = await supabase
+        .from("applications")
+        .update({
+          company,
+          role,
+          status,
+        })
+        .eq("id", editingId);
 
+      if (error) {
+        console.error("Error updating application:", error);
+        return;
+      }
+
+      await fetchApplications();
       resetForm();
       return;
     }
 
-    const newApplication = {
-      id: Date.now(),
-      company,
-      role,
-      status,
-    };
+    const { error } = await supabase.from("applications").insert([
+      {
+        company,
+        role,
+        status,
+      },
+    ]);
 
-    setApplications([...applications, newApplication]);
+    if (error) {
+      console.error("Error creating application:", error);
+      return;
+    }
+
+    await fetchApplications();
     resetForm();
   };
 
@@ -62,12 +78,24 @@ function Applications() {
     setStatus(job.status);
   };
 
-  const deleteApplication = (id) => {
-    const confirmed = window.confirm("Are you sure you want to delete this application?");
+  const deleteApplication = async (id) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this application?"
+    );
 
     if (!confirmed) return;
 
-    setApplications(applications.filter((job) => job.id !== id));
+    const { error } = await supabase
+      .from("applications")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error("Error deleting application:", error);
+      return;
+    }
+
+    await fetchApplications();
   };
 
   return (
@@ -141,7 +169,10 @@ function Applications() {
               <div className="actions">
                 <span className="status">{job.status}</span>
 
-                <button className="edit-btn" onClick={() => editApplication(job)}>
+                <button
+                  className="edit-btn"
+                  onClick={() => editApplication(job)}
+                >
                   Edit
                 </button>
 

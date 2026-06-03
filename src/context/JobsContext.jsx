@@ -1,27 +1,39 @@
 import { createContext, useEffect, useState } from "react";
-import { jobs } from "../data/jobs";
+import { supabase } from "../services/supabaseClient";
 
 export const JobsContext = createContext();
 
 export function JobsProvider({ children }) {
-  const [applications, setApplications] = useState(() => {
-    const savedJobs = localStorage.getItem("careerTrackJobs");
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    return savedJobs ? JSON.parse(savedJobs) : jobs;
-  });
+  const fetchApplications = async () => {
+    const { data, error } = await supabase
+      .from("applications")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching applications:", error);
+      setLoading(false);
+      return;
+    }
+
+    setApplications(data);
+    setLoading(false);
+  };
 
   useEffect(() => {
-    localStorage.setItem(
-      "careerTrackJobs",
-      JSON.stringify(applications)
-    );
-  }, [applications]);
+    fetchApplications();
+  }, []);
 
   return (
     <JobsContext.Provider
       value={{
         applications,
         setApplications,
+        loading,
+        fetchApplications,
       }}
     >
       {children}
