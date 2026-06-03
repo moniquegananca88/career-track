@@ -180,3 +180,39 @@ button {
   }
 }
 
+.edit-btn {
+  background: #f59e0b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.edit-btn:hover {
+  background: #d97706;
+}
+
+.cancel-btn {
+  margin-bottom: 24px;
+  background: #64748b;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filters input,
+.filters select {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
