@@ -21,6 +21,14 @@ body {
   color: white;
 }
 
+.sidebar a.active {
+  color: white;
+  font-weight: 700;
+  background: #1f2937;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
 .sidebar h2 {
   margin-bottom: 40px;
 }
@@ -171,3 +179,4 @@ button {
     flex-direction: column;
   }
 }
+
