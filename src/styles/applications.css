@@ -1,0 +1,72 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px auto;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.form input,
+.form select {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filters input,
+.filters select {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-btn {
+  background: #f59e0b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.edit-btn:hover {
+  background: #d97706;
+}
+
+.delete-btn {
+  background: #ef4444;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.cancel-btn {
+  margin-bottom: 24px;
+  background: #64748b;
+}
+
+@media (max-width: 800px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

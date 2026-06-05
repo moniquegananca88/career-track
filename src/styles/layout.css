@@ -1,0 +1,42 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  padding: 32px 24px;
+  background: #111827;
+  color: white;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  margin: 0 0 40px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #1f2937;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 40px;
+}

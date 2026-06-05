@@ -15,27 +15,19 @@ function Analytics() {
   const data = [
     {
       name: "Applied",
-      total: applications.filter(
-        (job) => job.status === "Applied"
-      ).length,
+      total: applications.filter((job) => job.status === "Applied").length,
     },
     {
       name: "Interview",
-      total: applications.filter(
-        (job) => job.status === "Interview"
-      ).length,
+      total: applications.filter((job) => job.status === "Interview").length,
     },
     {
       name: "Test",
-      total: applications.filter(
-        (job) => job.status === "Test"
-      ).length,
+      total: applications.filter((job) => job.status === "Test").length,
     },
     {
       name: "Offer",
-      total: applications.filter(
-        (job) => job.status === "Offer"
-      ).length,
+      total: applications.filter((job) => job.status === "Offer").length,
     },
   ];
 
@@ -43,23 +35,20 @@ function Analytics() {
     <>
       <h1>Analytics</h1>
 
-      <div
-        style={{
-          background: "white",
-          padding: "24px",
-          borderRadius: "20px",
-          height: "400px",
-        }}
-      >
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data}>
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
-            <Bar dataKey="total" />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+  <div className="panel">
+    <h2>Status Distribution</h2>
+
+    <div className="chart-container">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data}>
+          <XAxis dataKey="name" />
+          <YAxis allowDecimals={false} />
+          <Tooltip />
+          <Bar dataKey="total" radius={[8, 8, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  </div>
     </>
   );
 }

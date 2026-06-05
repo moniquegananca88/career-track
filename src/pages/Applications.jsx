@@ -15,11 +15,10 @@ function Applications() {
 
   const filteredApplications = applications.filter((job) => {
     const matchesSearch =
-      job.company.toLowerCase().includes(search.toLowerCase()) ||
-      job.role.toLowerCase().includes(search.toLowerCase());
+      job.company?.toLowerCase().includes(search.toLowerCase()) ||
+      job.role?.toLowerCase().includes(search.toLowerCase());
 
-    const matchesStatus =
-      statusFilter === "All" || job.status === statusFilter;
+    const matchesStatus = statusFilter === "All" || job.status === statusFilter;
 
     return matchesSearch && matchesStatus;
   });
@@ -32,20 +31,27 @@ function Applications() {
   };
 
   const saveApplication = async () => {
-    if (!company || !role) return;
+    const companyValue = company.trim();
+    const roleValue = role.trim();
+
+    if (!companyValue || !roleValue) {
+      alert("Preenche a empresa e a posição.");
+      return;
+    }
 
     if (editingId) {
       const { error } = await supabase
         .from("applications")
         .update({
-          company,
-          role,
+          company: companyValue,
+          role: roleValue,
           status,
         })
         .eq("id", editingId);
 
       if (error) {
         console.error("Error updating application:", error);
+        alert(error.message);
         return;
       }
 
@@ -54,16 +60,23 @@ function Applications() {
       return;
     }
 
-    const { error } = await supabase.from("applications").insert([
-      {
-        company,
-        role,
-        status,
-      },
-    ]);
+    const { data, error } = await supabase
+      .from("applications")
+      .insert([
+        {
+          company: companyValue,
+          role: roleValue,
+          status,
+        },
+      ])
+      .select();
+
+    console.log("Inserted application:", data);
+    console.log("Insert error:", error);
 
     if (error) {
       console.error("Error creating application:", error);
+      alert(error.message);
       return;
     }
 
@@ -73,9 +86,9 @@ function Applications() {
 
   const editApplication = (job) => {
     setEditingId(job.id);
-    setCompany(job.company);
-    setRole(job.role);
-    setStatus(job.status);
+    setCompany(job.company || "");
+    setRole(job.role || "");
+    setStatus(job.status || "Applied");
   };
 
   const deleteApplication = async (id) => {
@@ -92,6 +105,7 @@ function Applications() {
 
     if (error) {
       console.error("Error deleting application:", error);
+      alert(error.message);
       return;
     }
 
@@ -124,13 +138,13 @@ function Applications() {
           <option value="Offer">Offer</option>
         </select>
 
-        <button onClick={saveApplication}>
+        <button type="button" onClick={saveApplication}>
           {editingId ? "Save Changes" : "+ Add Application"}
         </button>
       </section>
 
       {editingId && (
-        <button className="cancel-btn" onClick={resetForm}>
+        <button type="button" className="cancel-btn" onClick={resetForm}>
           Cancel edit
         </button>
       )}
@@ -170,6 +184,7 @@ function Applications() {
                 <span className="status">{job.status}</span>
 
                 <button
+                  type="button"
                   className="edit-btn"
                   onClick={() => editApplication(job)}
                 >
@@ -177,6 +192,7 @@ function Applications() {
                 </button>
 
                 <button
+                  type="button"
                   className="delete-btn"
                   onClick={() => deleteApplication(job.id)}
                 >

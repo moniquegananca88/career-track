@@ -1,0 +1,45 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.dark-mode {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+body.dark-mode .content {
+  background: #0f172a;
+}
+
+body.dark-mode .panel,
+body.dark-mode .cards article {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+body.dark-mode .setting-item,
+body.dark-mode .row {
+  background: #334155;
+}
+
+body.dark-mode p,
+body.dark-mode span {
+  color: #cbd5e1;
+}

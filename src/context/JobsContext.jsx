@@ -31,7 +31,6 @@ export function JobsProvider({ children }) {
     <JobsContext.Provider
       value={{
         applications,
-        setApplications,
         loading,
         fetchApplications,
       }}
