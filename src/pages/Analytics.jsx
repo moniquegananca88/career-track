@@ -44,7 +44,12 @@ function Analytics() {
           <XAxis dataKey="name" />
           <YAxis allowDecimals={false} />
           <Tooltip />
-          <Bar dataKey="total" radius={[8, 8, 0, 0]} />
+          <Bar
+    dataKey="total"
+    fill="#19b13a"
+    radius={[8, 8, 0, 0]}
+    barSize={30}
+  />
         </BarChart>
       </ResponsiveContainer>
     </div>

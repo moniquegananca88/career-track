@@ -9,6 +9,21 @@ body {
   font-family: Arial, sans-serif;
 }
 
+/* textos no modo claro */
+h1,
+h2,
+h3,
+strong,
+label {
+  color: #172033;
+}
+
+p,
+span {
+  color: #64748b;
+}
+
+/* botões */
 button {
   border: 0;
   border-radius: 12px;
@@ -19,6 +34,24 @@ button {
   cursor: pointer;
 }
 
+/* inputs/selects */
+input,
+select {
+  background: white;
+  color: #172033;
+}
+
+/* cards e painéis no modo claro */
+.panel,
+.cards article,
+.chart-container,
+.setting-item,
+.row {
+  background: white;
+  color: #172033;
+}
+
+/* DARK MODE */
 body.dark-mode {
   background: #0f172a;
   color: #f8fafc;
@@ -28,8 +61,22 @@ body.dark-mode .content {
   background: #0f172a;
 }
 
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode strong,
+body.dark-mode label {
+  color: #f8fafc;
+}
+
+body.dark-mode p,
+body.dark-mode span {
+  color: #cbd5e1;
+}
+
 body.dark-mode .panel,
-body.dark-mode .cards article {
+body.dark-mode .cards article,
+body.dark-mode .chart-container {
   background: #1e293b;
   color: #f8fafc;
 }
@@ -37,9 +84,21 @@ body.dark-mode .cards article {
 body.dark-mode .setting-item,
 body.dark-mode .row {
   background: #334155;
+  color: #f8fafc;
 }
 
-body.dark-mode p,
-body.dark-mode span {
-  color: #cbd5e1;
+body.dark-mode input,
+body.dark-mode select {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode input::placeholder {
+  color: #94a3b8;
+}
+
+body.dark-mode .status {
+  background: #1d4ed8;
+  color: white !important;
 }
