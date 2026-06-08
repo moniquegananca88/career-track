@@ -5,14 +5,31 @@ import Applications from "./pages/Applications";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
 import { JobsProvider } from "./context/JobsContext";
+import { useState } from "react";
 import "./styles/App.css";
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <JobsProvider>
       <BrowserRouter>
         <main className="app">
-          <Sidebar />
+          <button
+            className="menu-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰
+          </button>
+
+          {menuOpen && (
+    <div
+      className="overlay"
+      onClick={() => setMenuOpen(false)}
+    />
+  )}
+
+          <Sidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
           <section className="content">
             <Routes>

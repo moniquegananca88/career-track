@@ -1,9 +1,10 @@
 .panel {
   background: white;
   color: #172033;
-  padding: 24px;
+  padding: clamp(16px, 3vw, 24px);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
 }
 
 .table {
@@ -19,15 +20,22 @@
   padding: 16px;
   border-radius: 14px;
   background: #f8fafc;
+  transition: 0.2s ease;
+}
+
+.row:hover {
+  transform: translateY(-2px);
 }
 
 .row div {
   display: grid;
   gap: 4px;
+  min-width: 0;
 }
 
 .row span {
   color: #64748b;
+  word-break: break-word;
 }
 
 .status {
@@ -36,4 +44,37 @@
   background: #dbeafe;
   color: #1d4ed8 !important;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .row {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .row {
+    padding: 12px;
+  }
+
+  .status {
+    width: 100%;
+    text-align: center;
+  }
 }

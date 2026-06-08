@@ -2,14 +2,27 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   background: #f4f7fb;
   color: #172033;
   font-family: Arial, sans-serif;
+  font-size: 16px;
 }
 
-/* textos no modo claro */
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+
 h1,
 h2,
 h3,
@@ -18,12 +31,20 @@ label {
   color: #172033;
 }
 
+h1 {
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+  font-size: clamp(20px, 3vw, 28px);
+}
+
 p,
 span {
   color: #64748b;
 }
 
-/* botões */
+
 button {
   border: 0;
   border-radius: 12px;
@@ -32,16 +53,23 @@ button {
   color: white;
   font-weight: 700;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
-/* inputs/selects */
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+
 input,
 select {
+  width: 100%;
   background: white;
   color: #172033;
 }
 
-/* cards e painéis no modo claro */
+
 .panel,
 .cards article,
 .chart-container,
@@ -51,7 +79,7 @@ select {
   color: #172033;
 }
 
-/* DARK MODE */
+
 body.dark-mode {
   background: #0f172a;
   color: #f8fafc;
@@ -101,4 +129,29 @@ body.dark-mode input::placeholder {
 body.dark-mode .status {
   background: #1d4ed8;
   color: white !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 13px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
 }

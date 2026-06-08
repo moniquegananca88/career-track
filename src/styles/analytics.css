@@ -8,8 +8,28 @@
 }
 
 
-@media (max-width: 800px) {
+
+@media (max-width: 1024px) {
   .chart-container {
-    height: 300px;
+    height: 360px;
   }
 }
+
+
+@media (max-width: 600px) {
+  .chart-container {
+    padding: 16px;
+    border-radius: 16px;
+    height: 300px;
+    margin-top: 16px;
+  }
+}
+
+
+@media (max-width: 380px) {
+  .chart-container {
+    height: 260px;
+    padding: 12px;
+  }
+}
+

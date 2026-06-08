@@ -10,10 +10,13 @@
   background: #111827;
   color: white;
   flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
 .sidebar h2 {
   margin: 0 0 40px;
+  color: #bdb8b8;
+  font-size: 32px;
 }
 
 .sidebar nav {
@@ -39,4 +42,91 @@
 .content {
   flex: 1;
   padding: 40px;
+  min-width: 0;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+    padding: 24px 16px;
+  }
+
+  .sidebar h2 {
+    font-size: 26px;
+  }
+
+  .content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    display: block;
+  }
+
+  .menu-btn {
+    display: block;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1001;
+    width: auto;
+    padding: 10px 14px;
+    background: #111827;
+    color: white;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 240px;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 32px 24px;
+    z-index: 1000;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 40px;
+    font-size: 24px;
+    text-align: left;
+  }
+
+  .sidebar nav {
+    flex-direction: column;
+    overflow-x: visible;
+    gap: 16px;
+    padding-bottom: 0;
+  }
+
+  .sidebar a {
+    white-space: normal;
+  }
+
+  .content {
+    padding: 80px 16px 16px;
+  }
 }

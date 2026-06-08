@@ -9,7 +9,7 @@
 .cards article {
   border-radius: 20px;
   background: white;
-  padding: 24px;
+  padding: clamp(18px, 3vw, 24px);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
@@ -21,11 +21,20 @@
 .cards strong {
   display: block;
   margin-top: 12px;
-  font-size: 32px;
+  font-size: clamp(24px, 4vw, 32px);
 }
 
-@media (max-width: 800px) {
+
+@media (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
   .cards {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
