@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import Applications from "./pages/Applications";
@@ -33,11 +33,12 @@ function App() {
 
           <section className="content">
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/applications" element={<Applications />} />
-              <Route path="/analytics" element={<Analytics />} />
-              <Route path="/settings" element={<Settings />} />
-            </Routes>
+  <Route path="/" element={<Navigate to="/applications" replace />} />
+  <Route path="/dashboard" element={<Dashboard />} />
+  <Route path="/applications" element={<Applications />} />
+  <Route path="/analytics" element={<Analytics />} />
+  <Route path="/settings" element={<Settings />} />
+</Routes>
           </section>
         </main>
       </BrowserRouter>

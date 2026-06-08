@@ -6,28 +6,19 @@ function Sidebar({ menuOpen, setMenuOpen }) {
       <h2>Career Track</h2>
 
       <nav>
-        <NavLink to="/" onClick={() => setMenuOpen(false)}>
+        <NavLink to="/dashboard" onClick={() => setMenuOpen(false)}>
           Dashboard
         </NavLink>
 
-        <NavLink
-          to="/applications"
-          onClick={() => setMenuOpen(false)}
-        >
+        <NavLink to="/applications" onClick={() => setMenuOpen(false)}>
           Applications
         </NavLink>
 
-        <NavLink
-          to="/analytics"
-          onClick={() => setMenuOpen(false)}
-        >
+        <NavLink to="/analytics" onClick={() => setMenuOpen(false)}>
           Analytics
         </NavLink>
 
-        <NavLink
-          to="/settings"
-          onClick={() => setMenuOpen(false)}
-        >
+        <NavLink to="/settings" onClick={() => setMenuOpen(false)}>
           Settings
         </NavLink>
       </nav>
