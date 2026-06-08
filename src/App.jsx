@@ -13,7 +13,7 @@ function App() {
 
   return (
     <JobsProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/career-track">
         <main className="app">
           <button
             className="menu-btn"

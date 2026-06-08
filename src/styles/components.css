@@ -39,7 +39,7 @@
 }
 
 .status {
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 8px 12px;
   background: #dbeafe;
   color: #1d4ed8 !important;
